@@ -1,4 +1,4 @@
-## General optimization
+## General optimization(limited performance improvement)
 
 - Generate cache for route
 
@@ -39,7 +39,7 @@ APP_DEBUG=false
 
 - Make sure that your code is the best practice
 
-## Keep your code in memory all the time base Swoole
+## Keep your code in memory all the time base Swoole((lots of performance improvement))
 > Swoole enables PHP developers to write high-performance, scalable, concurrent TCP, UDP, Unix socket, HTTP, Websocket services in PHP programming language without too much knowledge about non-blocking I/O programming and low-level Linux kernel. 
 
 - Combine Laravel with Swoole simply, ignore the details

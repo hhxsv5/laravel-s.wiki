@@ -12,7 +12,7 @@ php artisan route:cache
 php artisan config:cache
 ```
 
-- Compiled classes of framework into one php file `compiled.php`
+- Compile classes of framework into one php file `compiled.php`
 
 ```Bash
 php artisan optimize --force
@@ -31,7 +31,7 @@ composer dumpautoload -o
 - Make sure that your code is the best practice
 
 ## Keep your code in memory all the time base Swoole
-> Swoole enables PHP developers to write high-performance, scalable, concurrent TCP, UDP, Unix socket, HTTP, Websocket services in PHP programming language without too much knowledge about non-blocking I/O programming and low-level Linux kernel.
+> Swoole enables PHP developers to write high-performance, scalable, concurrent TCP, UDP, Unix socket, HTTP, Websocket services in PHP programming language without too much knowledge about non-blocking I/O programming and low-level Linux kernel. 
 
 - Combine Laravel with Swoole simply, ignore the details
 
@@ -92,6 +92,8 @@ class SwooleLaravel
 $sl = new SwooleLaravel('127.0.0.1', 5201);
 $sl->run();
 ```
+`Now, Swoole Http Server replaces PHP-FPM, and get better performance.`
+
 - Take full advantage of Swoole
 
 1. Swoole Websocket Server

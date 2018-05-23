@@ -40,9 +40,9 @@ composer dumpautoload -o
 - Make sure that your code is the `best practice`
 
 ## Memory resident
-> Keep your code in memory all the time base Swoole, Get a lot of performance improvement.
+> Keep your code in memory all the time base Swoole, get a lot of performance improvement.
 
-- `Swoole` enables PHP developers to write high-performance, scalable, concurrent TCP, UDP, Unix socket, HTTP, Websocket services in PHP programming language without too much knowledge about non-blocking I/O programming and low-level Linux kernel. As far as I know, PHP-FPM mode will load Laravel framework every request. But now we can use Swoole Http Server to avoid it, decrease time cost.
+- `Swoole` enables PHP developers to write high-performance, scalable, concurrent TCP, UDP, Unix socket, HTTP, Websocket services in PHP programming language without too much knowledge about non-blocking I/O programming and low-level Linux kernel(copy from Swoole official website). As far as I know, PHP-FPM mode will load Laravel framework every request. But now we can use Swoole Http Server to avoid it, decrease time cost.
 
 - Combine Laravel with Swoole simply, ignore the details
 
@@ -102,23 +102,24 @@ class SwooleLaravel
 }
 $sl = new SwooleLaravel('127.0.0.1', 5200);
 $sl->run();
+// Next: curl http://127.0.0.1:5200
 ```
 
 `Now, Swoole Http Server replaces PHP-FPM, and get better performance. But you need to be careful to global/static variable and singleton instance.`
 
 - Take full advantage of Swoole
 
-1. Swoole Websocket Server
+1. Swoole Websocket server
 
-2. Swoole TCP/UDP Server
+2. Swoole TCP/UDP/UnixSocket server
 
-3. Async Task
+3. Async IO: task, read/write file, dns lookup, event loop, many clients, millisecond timer
 
-4. Async IO
+4. Operate memory: lock, buffer, table, atomic, mmap, channel, serialize
 
-5. Millisecond Timer
+5. Support coroutine
 
-6. Coroutine clients
+6. Manage process/process pool
 
 This post aims to make Laravel faster by all means, hope it works for you.
 

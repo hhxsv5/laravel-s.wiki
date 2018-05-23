@@ -1,4 +1,17 @@
-## General optimization(limited performance improvement)
+## General optimization
+
+- Upgrade to PHP7+
+
+- Enable OPcache
+
+- Remove unnecessary middlewares
+
+- Close debug mode
+
+```
+//.env
+APP_DEBUG=false
+```
 
 - Generate cache for route
 
@@ -24,22 +37,10 @@ php artisan optimize --force
 composer dumpautoload -o
 ```
 
-- Upgrade to PHP7+
+- Make sure that your code is the `best practice`
 
-- Enable OPcache
-
-- Remove unnecessary middlewares
-
-- Close debug mode
-
-```
-//.env
-APP_DEBUG=false
-```
-
-- Make sure that your code is the best practice
-
-## Keep your code in memory all the time base Swoole(lots of performance improvement)
+## Memory resident
+> Keep your code in memory all the time base Swoole, Get a lot of performance improvement.
 
 - `Swoole` enables PHP developers to write high-performance, scalable, concurrent TCP, UDP, Unix socket, HTTP, Websocket services in PHP programming language without too much knowledge about non-blocking I/O programming and low-level Linux kernel. As far as I know, PHP-FPM mode will load Laravel framework every request. But now we can use Swoole Http Server to avoid it, decrease time cost.
 

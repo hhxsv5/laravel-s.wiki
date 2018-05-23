@@ -105,7 +105,7 @@ $sl->run();
 // Next: curl http://127.0.0.1:5200
 ```
 
-`Now, Swoole Http Server replaces PHP-FPM, and get better performance. But you need to be careful to global/static variable and singleton instance.`
+`Now, Swoole Http Server replaces PHP-FPM, and get better performance. But you need to be careful of global/static variable and singleton instance.`
 
 - Take full advantage of Swoole
 

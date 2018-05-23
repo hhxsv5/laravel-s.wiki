@@ -43,6 +43,7 @@ APP_DEBUG=false
 > Swoole enables PHP developers to write high-performance, scalable, concurrent TCP, UDP, Unix socket, HTTP, Websocket services in PHP programming language without too much knowledge about non-blocking I/O programming and low-level Linux kernel. 
 
 - Combine Laravel with Swoole simply, ignore the details
+> To avoid loading Laravel framework every request.
 
 ```PHP
 // Build a simple Http server for Laravel
@@ -78,11 +79,11 @@ class SwooleLaravel
             $this->laravel = new Laravel();
         });
         $this->swoole->on('Request', function (swoole_http_request $request, swoole_http_response $response) {
-            // 1. Convert SwooleHttpRequest into IlluminateRequest
+            // 1. Convert SwooleHttpRequest to IlluminateRequest
             // 2. Handle IlluminateRequest by Kernel and got IlluminateResponse
-            // 3. Convert IlluminateResponse into SwooleHttpResonse
-            // 4. Respond by SwooleHttpResonse
-            // 5. Kernel terminate
+            // 3. Convert IlluminateResponse to SwooleHttpResonse
+            // 4. Respond with SwooleHttpResonse
+            // 5. Kernel terminates
             $_GET = isset($request->get) ? $request->get : [];
             $_POST = isset($request->post) ? $request->post : [];
             $_COOKIE = isset($request->cookie) ? $request->cookie : [];
@@ -101,6 +102,7 @@ class SwooleLaravel
 $sl = new SwooleLaravel('127.0.0.1', 5200);
 $sl->run();
 ```
+
 `Now, Swoole Http Server replaces PHP-FPM, and get better performance.`
 
 - Take full advantage of Swoole

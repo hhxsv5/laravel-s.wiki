@@ -118,3 +118,4 @@ $sl->run();
 6. Coroutine clients
 
 This post aims to make Laravel faster by all means, hope it works for you.
+And, is possible to combine Laravel with Swoole officially? Let's wait and see what happens.

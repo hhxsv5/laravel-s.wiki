@@ -40,10 +40,10 @@ APP_DEBUG=false
 - Make sure that your code is the best practice
 
 ## Keep your code in memory all the time base Swoole(lots of performance improvement)
-> Swoole enables PHP developers to write high-performance, scalable, concurrent TCP, UDP, Unix socket, HTTP, Websocket services in PHP programming language without too much knowledge about non-blocking I/O programming and low-level Linux kernel. 
+
+- `Swoole` enables PHP developers to write high-performance, scalable, concurrent TCP, UDP, Unix socket, HTTP, Websocket services in PHP programming language without too much knowledge about non-blocking I/O programming and low-level Linux kernel. As far as I know, PHP-FPM mode will load Laravel framework every request. But now we can use Swoole Http Server to avoid it, decrease time cost.
 
 - Combine Laravel with Swoole simply, ignore the details
-> To avoid loading Laravel framework every request.
 
 ```PHP
 // Build a simple Http server for Laravel
@@ -103,7 +103,7 @@ $sl = new SwooleLaravel('127.0.0.1', 5200);
 $sl->run();
 ```
 
-`Now, Swoole Http Server replaces PHP-FPM, and get better performance.`
+`Now, Swoole Http Server replaces PHP-FPM, and get better performance. But you need to be careful to global/static variable and singleton instance.`
 
 - Take full advantage of Swoole
 

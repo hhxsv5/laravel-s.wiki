@@ -98,7 +98,7 @@ class SwooleLaravel
         $this->swoole->start();
     }
 }
-$sl = new SwooleLaravel('127.0.0.1', 5201);
+$sl = new SwooleLaravel('127.0.0.1', 5200);
 $sl->run();
 ```
 `Now, Swoole Http Server replaces PHP-FPM, and get better performance.`

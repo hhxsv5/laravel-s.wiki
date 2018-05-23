@@ -28,6 +28,15 @@ composer dumpautoload -o
 
 - Enable OPcache
 
+- Remove unnecessary middlewares
+
+- Close debug mode
+
+```
+//.env
+APP_DEBUG=false
+```
+
 - Make sure that your code is the best practice
 
 ## Keep your code in memory all the time base Swoole

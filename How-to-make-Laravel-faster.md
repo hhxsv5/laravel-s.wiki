@@ -121,7 +121,7 @@ $sl->run();
 
 6. Manage process/process pool
 
-This post aims to make Laravel faster by all means, hope it works for you.
+This post aims to make Laravel faster by trying everything, hope it works for you.
 
 `Is possible to support Swoole by Laravel officially?`
 

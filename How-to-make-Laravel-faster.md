@@ -119,6 +119,6 @@ $sl->run();
 
 This post aims to make Laravel faster by all means, hope it works for you.
 
-`Is possible to combine Laravel with Swoole officially?`
+`Is possible to support Swoole by Laravel officially?`
 
  Let's wait and see what happens.

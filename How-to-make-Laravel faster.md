@@ -1,5 +1,3 @@
-# How to make Laravel faster
-
 ## General optimization
 
 - Generate cache for route

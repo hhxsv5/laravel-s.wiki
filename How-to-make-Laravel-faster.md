@@ -6,19 +6,19 @@
 php artisan route:cache
 ```
 
-- Generate cache for config.
+- Generate cache for config
 
 ```Bash
 php artisan config:cache
 ```
 
-- Compiled classes of framework into one php file `compiled.php`.
+- Compiled classes of framework into one php file `compiled.php`
 
 ```Bash
 php artisan optimize --force
 ```
 
-- Optimize PSR0 and PSR4 packages to be loaded with classmaps.
+- Optimize PSR0 and PSR4 packages to be loaded with classmaps
 
 ```Bash
 composer dumpautoload -o
@@ -28,12 +28,12 @@ composer dumpautoload -o
 
 - Enable OPcache
 
-- Make sure that your code is the best practice.
+- Make sure that your code is the best practice
 
 ## Keep your code in memory all the time base Swoole
 > Swoole enables PHP developers to write high-performance, scalable, concurrent TCP, UDP, Unix socket, HTTP, Websocket services in PHP programming language without too much knowledge about non-blocking I/O programming and low-level Linux kernel.
 
-- Combine Laravel with Swoole simply.
+- Combine Laravel with Swoole simply, ignore the details
 
 ```PHP
 // Build a simple Http server for Laravel
@@ -77,14 +77,8 @@ class SwooleLaravel
             $_GET = isset($request->get) ? $request->get : [];
             $_POST = isset($request->post) ? $request->post : [];
             $_COOKIE = isset($request->cookie) ? $request->cookie : [];
-            $_SERVER = isset($request->server) ? $request->server : [];
-            $headers = isset($request->header) ? $request->header : [];
+            $_SERVER = isset($request->server) ? array_change_key_case($request->server, CASE_UPPER) : [];
             $_FILES = isset($request->files) ? $request->files : [];
-            foreach ($headers as $key => $value) {
-                $key = str_replace('-', '_', $key);
-                $_SERVER['HTTP_' . strtoupper($key)] = $value;
-            }
-            $_SERVER = array_change_key_case($_SERVER, CASE_UPPER);
             $illuminateRequest = \Illuminate\Http\Request::capture();
             $illuminateResponse = $this->laravel->handle($illuminateRequest);
             $response->end($illuminateResponse->getContent());
